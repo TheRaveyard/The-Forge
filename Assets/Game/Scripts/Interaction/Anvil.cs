@@ -2,8 +2,19 @@ using UnityEngine;
 
 public class Anvil : MonoBehaviour
 {
-    public bool Full;
+    public float requiredDistance = 5f;
+    public float currentDistance;
+    public bool inRange;
+    public Transform playerPosition;
+    public Transform itemReturnPosition;
+    public int keysPressed = 0;
+    public int keysNeeded = 3;
+    private bool minigameCompleted = false;
+
+    public bool full;
     public Transform placementPoint;
+    public GameObject finishedItemPrefab;
+    public GameObject unfinishedItem;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,7 +24,8 @@ public class Anvil : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        currentDistance = Vector3.Distance(playerPosition.position, transform.position);
+        CheckDistance();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -23,7 +35,7 @@ public class Anvil : MonoBehaviour
 
     private  void TryAccept(Collider other)
     {
-        if (other == null || Full == true)
+        if (other == null || full == true)
         {
             return;
 
@@ -34,10 +46,7 @@ public class Anvil : MonoBehaviour
         {
             return;
         }
-        if (!body.TryGetComponent(out PickupItem item) ||
-            !item.isActiveAndEnabled || item.IsHeld)
-            return;
-        Debug.Log(body);
+        if (!body.TryGetComponent(out PickupItem item) || !item.isActiveAndEnabled || item.IsHeld) return;
         body.position = placementPoint.position;
         body.rotation = placementPoint.rotation;
         body.linearVelocity = Vector3.zero;
@@ -46,8 +55,45 @@ public class Anvil : MonoBehaviour
         body.isKinematic = true;
         body.transform.SetParent(placementPoint, false);
         body.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-        Full = true;
-        Debug.Log("Загатовка Поставленна");
+        full = true;
+        unfinishedItem = item.gameObject;
+    }
+
+    private void CheckDistance()
+    {
+        if (currentDistance <= requiredDistance)
+        {
+            inRange = true;
+            StartMinigame();
+        }
+        
+        else
+        {
+            inRange = false;        
+        }
+    }
+
+    private void StartMinigame()
+    {
+        if (inRange && full)
+        {
+            if (Input.GetKeyDown(KeyCode.Q))
+            {
+                keysPressed = keysPressed+1;
+                if (keysPressed >= 3)
+                {
+                    GiveFinishedItem();
+                }
+            }
+        }
+    }
+
+    private void GiveFinishedItem()
+    {
+        GameObject FinishedItem = Instantiate(finishedItemPrefab, itemReturnPosition.position, itemReturnPosition.rotation);
+        Destroy(unfinishedItem);
+        keysPressed = 0;
+        full = false;
     }
 }
 

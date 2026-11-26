@@ -17,7 +17,7 @@ https://assetstore.unity.com/packages/3d/characters/creatures/lowpo-low-poly-gob
 Development Steps:
 
 1. Player Movement -- detailed explanation
-2. Object Interaction -- detailed explanation
+2. Object Interaction -- Hover over the material and click E to add it. Use Q to drop it.
 3. Weapons / Materials -- detailed explanation
 4. Weapon Forging
 - Customer Order Receival -- detailed explanation

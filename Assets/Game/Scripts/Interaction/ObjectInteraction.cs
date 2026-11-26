@@ -92,13 +92,6 @@ public sealed class ObjectInteraction : MonoBehaviour
 
         if (throwAction.WasPressedThisFrame())
         {
-            if (heldItem != null)
-            {
-                Debug.Log(
-                    $"[Подбор] Бросок '{heldItem.name}'.",
-                    heldItem);
-            }
-
             Release(
                 GetAimRay().direction * throwImpulse,
                 "нажата кнопка броска");
@@ -141,10 +134,6 @@ public sealed class ObjectInteraction : MonoBehaviour
             EventSystem.current != null &&
             EventSystem.current.IsPointerOverGameObject())
         {
-            Debug.Log(
-                "[Подбор] Отказ: курсор находится над интерфейсом.",
-                this);
-
             return;
         }
 
@@ -154,11 +143,6 @@ public sealed class ObjectInteraction : MonoBehaviour
         // interactionLayers должна включать стены и окружение.
         if (!TryGetWorldHit(ray, out RaycastHit hit))
         {
-            Debug.Log(
-                $"[Подбор] Отказ: луч ничего не нашёл " +
-                $"в пределах {pickupDistance:F1} м.",
-                this);
-
             return;
         }
 
@@ -166,21 +150,11 @@ public sealed class ObjectInteraction : MonoBehaviour
 
         if (body == null)
         {
-            Debug.Log(
-                $"[Подбор] Отказ: объект '{hit.collider.name}' " +
-                "не имеет Rigidbody.",
-                hit.collider);
-
             return;
         }
 
         if (!body.TryGetComponent(out PickupItem item))
         {
-            Debug.Log(
-                $"[Подбор] Отказ: Rigidbody '{body.name}' " +
-                "не имеет PickupItem.",
-                body);
-
             return;
         }
 
@@ -207,13 +181,6 @@ public sealed class ObjectInteraction : MonoBehaviour
         float initialDistance = Vector3.Distance(
             body.worldCenterOfMass,
             target);
-
-        Debug.Log(
-            $"[Подбор] Успех: взят '{item.name}'. " +
-            $"Расстояние до точки удержания: {initialDistance:F2} м. " +
-            $"Break Distance: {breakDistance:F2} м. " +
-            "Ожидаем физического приближения предмета.",
-            item);
     }
 
     private bool TryGetWorldHit(

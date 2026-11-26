@@ -31,6 +31,7 @@ public class Furnace : MonoBehaviour
     public void SpawnUnfinishedItem()
     {
         GameObject unfinishedItem = Instantiate(unfinishedItemPrefab, spawnPoint.position, spawnPoint.rotation);
+        (bronzeCount, copperCount, goldCount) = (0, 0, 0);
     }
     private void OnTriggerStay(Collider other)
     {
@@ -52,7 +53,6 @@ public class Furnace : MonoBehaviour
             !body.TryGetComponent(out PickupItem item) ||
             !item.isActiveAndEnabled || item.IsHeld)
             return;
-        Debug.Log(material.Type);
         switch (material.Type)
         {
             case OreType.Gold:
@@ -61,7 +61,6 @@ public class Furnace : MonoBehaviour
                     return;
                 }
                 goldCount++; //goldCount = goldCount + 1;
-                Debug.Log(goldCount);
                 break;
             case OreType.Bronze:
                 if (bronzeCount >= requiredBronze)
@@ -69,7 +68,6 @@ public class Furnace : MonoBehaviour
                     return;
                 }
                 bronzeCount++;
-                Debug.Log(bronzeCount);
                 break;
             case OreType.Copper:
                 if (copperCount >= requiredCopper)
@@ -77,7 +75,6 @@ public class Furnace : MonoBehaviour
                     return;
                 }
                 copperCount++;
-                Debug.Log(copperCount);
                 break;
             default:
                 return;
@@ -86,7 +83,6 @@ public class Furnace : MonoBehaviour
         Destroy(other.attachedRigidbody.gameObject);
         //if (isComplete)
         //{
-            Debug.Log("Item spawned");
             SpawnUnfinishedItem();
         //}
     }
