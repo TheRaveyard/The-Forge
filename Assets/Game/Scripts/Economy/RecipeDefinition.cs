@@ -1,7 +1,50 @@
+using System.Collections.Generic;
 using UnityEngine;
+public class RecipeData
+{
+   public string Title_Name{ get; }
+   public Dictionary<OreType, int> Ores_Required { get; }
+   public int Reward{ get; }
+   public RecipeData(string titleName, Dictionary<OreType, int> oresRequired, int reward)
+    {
+        Title_Name = titleName;
+        Ores_Required = oresRequired;
+        Reward = reward;
+    }
+}
+
 
 public class RecipeDefinition : MonoBehaviour
 {
+    // recipes = {
+        // "Warhammer" : {
+            // "Name" : "Warhammer",
+            // "Title_Name" : "Warhammer",
+            // "Ores_Required" : {
+            //     "Gold" : 0,
+            //     "Copper" : 2,
+            //     "Bronze" : 1
+    //     }
+    //    }
+    // }
+
+    public bool RecipeReceivalAttempt(string recipeID, out RecipeData recipe)
+    {
+        return true; 
+    }
+
+    public readonly Dictionary<string, RecipeData> Recipes = new()
+    {
+        ["Warhammer"] = new RecipeData(
+            "Warhammer", 
+            new Dictionary<OreType, int>
+            {
+                [OreType.Gold] = 0, [OreType.Copper] = 2, [OreType.Bronze] = 1,
+            },
+            10
+        ),
+    };
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
