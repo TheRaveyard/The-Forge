@@ -66,6 +66,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5013222083750159857, guid: dd6a7741bd1ba34409457e3de2a433a8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3865934867203133607}
+    - targetCorrespondingSourceObject: {fileID: 5013222083750159857, guid: dd6a7741bd1ba34409457e3de2a433a8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7668917640885519069}
   m_SourcePrefab: {fileID: 100100000, guid: dd6a7741bd1ba34409457e3de2a433a8, type: 3}
 --- !u!1 &5839487377820748963 stripped
 GameObject:
@@ -112,3 +115,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   heldAngularDamping: 8
+--- !u!114 &7668917640885519069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839487377820748963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c23c11f561cea40479eca624855c1a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  itemID: Warhammer
+  displayName: Warhammer

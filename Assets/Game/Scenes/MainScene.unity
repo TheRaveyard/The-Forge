@@ -2732,8 +2732,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.124199, y: 1, z: 0.54395676}
-  m_Center: {x: -0.003937602, y: 0, z: 0.00026798248}
+  m_Size: {x: 3.124199, y: 1, z: 0.5423584}
+  m_Center: {x: -0.003937602, y: 0, z: 0.58272016}
 --- !u!1 &491430469
 GameObject:
   m_ObjectHideFlags: 0
@@ -5384,6 +5384,14 @@ PrefabInstance:
     - target: {fileID: 845740412175829161, guid: 7f56f076a49f57a4bb83c21e98da39eb, type: 3}
       propertyPath: m_Name
       value: StoneChair
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366033485357635796, guid: 7f56f076a49f57a4bb83c21e98da39eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4366033485357635796, guid: 7f56f076a49f57a4bb83c21e98da39eb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.577
       objectReference: {fileID: 0}
     - target: {fileID: 5563590541323541505, guid: 7f56f076a49f57a4bb83c21e98da39eb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9698,6 +9706,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bd43a05db66dac44ca5bf11ee991dd6a, type: 3}
+--- !u!1 &2113543259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2113543262}
+  - component: {fileID: 2113543261}
+  - component: {fileID: 2113543260}
+  m_Layer: 0
+  m_Name: SellPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2113543260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113543259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5702f3fbbe203947ac506ae75ff2622, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrderDeliveryPoint
+  finishedItem: {fileID: 5839487377820748963, guid: 2f4167186964c484ba30cc1a82f0881a, type: 3}
+  order: {fileID: 0}
+  playerBalance: {fileID: 0}
+--- !u!65 &2113543261
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113543259}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &2113543262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113543259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -36.078, y: 0.592, z: -18.74}
+  m_LocalScale: {x: 1, y: 1.6488, z: 1.7193}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2123804373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13892,3 +13969,4 @@ SceneRoots:
   - {fileID: 515316070}
   - {fileID: 1222275091}
   - {fileID: 1624804284}
+  - {fileID: 2113543262}

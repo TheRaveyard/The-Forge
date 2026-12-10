@@ -47,13 +47,6 @@ public sealed class PickupItem : MonoBehaviour
 
             return;
         }
-
-        if (itemColliders == null || itemColliders.Length == 0)
-        {
-            Debug.LogWarning(
-                $"[PickupItem] '{name}': не найдено ни одного Collider.",
-                this);
-        }
     }
 
 
@@ -264,13 +257,6 @@ public sealed class PickupItem : MonoBehaviour
 
             return;
         }
-
-        Debug.Log(
-            $"[PickupItem] RELEASE: '{name}'. " +
-            $"Владелец: '{holder.name}'. " +
-            $"Impulse: {impulse}.",
-            this);
-
         // Сначала предмет перестаёт считаться удерживаемым.
         owner = null;
 

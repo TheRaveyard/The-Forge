@@ -200,6 +200,6 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
         footstepTimer = footstepInterval;
-        footstepAudio.PlayOneShot(footstepAudio.clip);
+       // footstepAudio.PlayOneShot(footstepAudio.clip);
     }
 }

@@ -30,7 +30,7 @@ public class RecipeDefinition : MonoBehaviour
 
     public bool RecipeReceivalAttempt(string recipeID, out RecipeData recipe)
     {
-        return true; 
+       return Recipes.TryGetValue(recipeID, out recipe);
     }
 
     public readonly Dictionary<string, RecipeData> Recipes = new()
