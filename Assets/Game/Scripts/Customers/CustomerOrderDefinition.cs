@@ -1,3 +1,4 @@
+using System.Data.Common;
 using System.Net.NetworkInformation;
 using UnityEngine;
 
@@ -17,7 +18,8 @@ public class CustomerOrder : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        Debug.Log(reward);
+        Debug.Log(Recipe);
     }
 
     // Update is called once per frame

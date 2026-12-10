@@ -23,22 +23,16 @@ public class OrderDeliveryPoint : MonoBehaviour
         WeaponDefinition weapon = other.GetComponentInParent<WeaponDefinition>();
 
         PickupItem pickup = other.attachedRigidbody != null ? other.attachedRigidbody.GetComponent<PickupItem>() : null;
-        Debug.Log("A");
-        Debug.Log(weapon);
-        Debug.Log(order);
+        Debug.Log(order.reward);
         if (pickup == null || weapon == null || order == null)
         {
             return;
         }
-        
-        Debug.Log("B");
 
         if (!order.FinishOrderAttempt(weapon))
         {
             return;
         }
-        
-        Debug.Log("C");
 
         playerBalance.AddCurrency(order.reward);
         Destroy(other.gameObject);
