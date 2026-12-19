@@ -41,6 +41,42 @@ public class RecipeDefinition : MonoBehaviour
             {
                 [OreType.Gold] = 0, [OreType.Copper] = 2, [OreType.Bronze] = 1,
             },
+            15
+        ),
+
+        ["Sword"] = new RecipeData(
+            "Sword", 
+            new Dictionary<OreType, int>
+            {
+                [OreType.Gold] = 1, [OreType.Copper] = 0, [OreType.Bronze] = 1,
+            },
+            10
+        ),
+
+        ["Spear"] = new RecipeData(
+            "Spear", 
+            new Dictionary<OreType, int>
+            {
+                [OreType.Gold] = 0, [OreType.Copper] = 3, [OreType.Bronze] = 0,
+            },
+            15
+        ),
+
+       ["Mace"] = new RecipeData(
+            "Mace", 
+            new Dictionary<OreType, int>
+            {
+                [OreType.Gold] = 0, [OreType.Copper] = 2, [OreType.Bronze] = 2,
+            },
+            20
+        ),
+
+        ["Bow"] = new RecipeData(
+            "Bow", 
+            new Dictionary<OreType, int>
+            {
+                [OreType.Gold] = 2, [OreType.Copper] = 0, [OreType.Bronze] = 0,
+            },
             10
         ),
     };

@@ -15,13 +15,12 @@ public class Anvil : MonoBehaviour
     public Transform placementPoint;
     public GameObject finishedItemPrefab;
     public GameObject unfinishedItem;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        
+
     }
 
-    // Update is called once per frame
     void Update()
     {
         currentDistance = Vector3.Distance(playerPosition.position, transform.position);
@@ -33,12 +32,11 @@ public class Anvil : MonoBehaviour
         TryAccept(other);
     }
 
-    private  void TryAccept(Collider other)
+    private void TryAccept(Collider other)
     {
-        if (other == null || full == true)
+        if (other == null || full)
         {
             return;
-
         }
 
         Rigidbody body = other.attachedRigidbody;
@@ -46,7 +44,20 @@ public class Anvil : MonoBehaviour
         {
             return;
         }
-        if (!body.TryGetComponent(out PickupItem item) || !item.isActiveAndEnabled || item.IsHeld) return;
+
+        if (!body.TryGetComponent(out PickupItem item) ||
+            !item.isActiveAndEnabled ||
+            item.IsHeld)
+        {
+            return;
+        }
+
+        if (unfinishedItem == null ||
+            body.gameObject.name != unfinishedItem.name + "(Clone)")
+        {
+            return;
+        }
+
         body.position = placementPoint.position;
         body.rotation = placementPoint.rotation;
         body.linearVelocity = Vector3.zero;
@@ -55,8 +66,9 @@ public class Anvil : MonoBehaviour
         body.isKinematic = true;
         body.transform.SetParent(placementPoint, false);
         body.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+
         full = true;
-        unfinishedItem = item.gameObject;
+        unfinishedItem = body.gameObject;
     }
 
     private void CheckDistance()
@@ -66,10 +78,9 @@ public class Anvil : MonoBehaviour
             inRange = true;
             StartMinigame();
         }
-        
         else
         {
-            inRange = false;        
+            inRange = false;
         }
     }
 
@@ -79,7 +90,8 @@ public class Anvil : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.Q))
             {
-                keysPressed = keysPressed+1;
+                keysPressed++;
+
                 if (keysPressed >= 3)
                 {
                     GiveFinishedItem();
@@ -90,10 +102,11 @@ public class Anvil : MonoBehaviour
 
     private void GiveFinishedItem()
     {
-        GameObject FinishedItem = Instantiate(finishedItemPrefab, itemReturnPosition.position, itemReturnPosition.rotation);
+        Instantiate(finishedItemPrefab, itemReturnPosition.position, itemReturnPosition.rotation);
+
         Destroy(unfinishedItem);
+
         keysPressed = 0;
         full = false;
     }
 }
-
