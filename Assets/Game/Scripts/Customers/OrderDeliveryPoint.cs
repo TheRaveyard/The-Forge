@@ -20,10 +20,20 @@ public class OrderDeliveryPoint : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (order == null)
+        {
+            return;
+        }
+
+        if (!order.activeOrder)
+        {
+            order.TakeOrder();
+            return;
+        }
+
         WeaponDefinition weapon = other.GetComponentInParent<WeaponDefinition>();
 
         PickupItem pickup = other.attachedRigidbody != null ? other.attachedRigidbody.GetComponent<PickupItem>() : null;
-        Debug.Log(order.reward);
         if (pickup == null || weapon == null || order == null)
         {
             return;

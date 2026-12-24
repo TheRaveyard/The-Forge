@@ -104,20 +104,12 @@ public sealed class PickupItem : MonoBehaviour
 
         if (!Body.detectCollisions)
         {
-            Debug.LogWarning(
-                $"[PickupItem] TryHold отказ: у '{name}' " +
-                "Rigidbody.detectCollisions выключен.",
-                this);
 
             return false;
         }
 
         if (playerColliders == null)
         {
-            Debug.LogWarning(
-                $"[PickupItem] TryHold отказ: playerColliders == null " +
-                $"для '{name}'.",
-                this);
 
             return false;
         }
@@ -146,11 +138,6 @@ public sealed class PickupItem : MonoBehaviour
 
         if (!hasCollider)
         {
-            Debug.LogWarning(
-                $"[PickupItem] TryHold отказ: у '{name}' нет активного " +
-                "не-trigger Collider, принадлежащего его Rigidbody.",
-                this);
-
             return false;
         }
 
@@ -219,14 +206,6 @@ public sealed class PickupItem : MonoBehaviour
             }
         }
 
-        Debug.Log(
-            $"[PickupItem] HOLD OK: '{name}'. " +
-            $"Владелец: '{holder.name}'. " +
-            $"Gravity: {savedGravity} -> false. " +
-            $"Angular damping: {savedAngularDamping:F2} -> " +
-            $"{heldAngularDamping:F2}. " +
-            $"Отключено столкновений с игроком: {ignoredCount}.",
-            this);
 
         return true;
     }
@@ -238,23 +217,12 @@ public sealed class PickupItem : MonoBehaviour
     {
         if (holder == null)
         {
-            Debug.LogWarning(
-                $"[PickupItem] Release проигнорирован для '{name}': " +
-                "holder == null.",
-                this);
 
             return;
         }
 
         if (owner != holder)
         {
-            Debug.LogWarning(
-                $"[PickupItem] Release проигнорирован для '{name}': " +
-                $"вызвавший holder = '{holder.name}', " +
-                $"текущий owner = " +
-                $"'{(owner != null ? owner.name : "null")}'.",
-                this);
-
             return;
         }
         // Сначала предмет перестаёт считаться удерживаемым.

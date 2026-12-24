@@ -299,10 +299,6 @@ public sealed class ObjectInteraction : MonoBehaviour
             {
                 breakDistanceArmed = true;
 
-                Debug.Log(
-                    $"[Подбор] '{item.name}' достиг области удержания. " +
-                    $"Break Distance активирован ({breakDistance:F2} м).",
-                    item);
             }
         }
         else if (distanceSqr > breakDistanceSqr)
@@ -344,12 +340,6 @@ public sealed class ObjectInteraction : MonoBehaviour
         // порядок не создаёт повторного освобождения.
         heldItem = null;
         breakDistanceArmed = false;
-
-        Debug.Log(
-            $"[Подбор] Отпускаем '{item.name}'. " +
-            $"Причина: {reason}. " +
-            $"Impulse: {impulse}.",
-            item);
 
         item.Release(this, impulse);
     }

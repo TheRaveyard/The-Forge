@@ -9,9 +9,10 @@ public class Furnace : MonoBehaviour
     public int copperCount;
     public int bronzeCount;
     public bool isComplete => goldCount >= requiredGold && copperCount >= requiredCopper && bronzeCount >= requiredBronze;
-    private int requiredGold = 0;
-    private int requiredBronze = 0;
-    private int requiredCopper = 1;
+    private int requiredGold;
+    private int requiredBronze;
+    private int requiredCopper;
+    public CustomerOrder order;
     public GameObject unfinishedItemPrefab;
 
     public Transform spawnPoint;
@@ -19,7 +20,17 @@ public class Furnace : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if (order == null || !order.DataReceivalAttempt(out RecipeData data))
+        {
+            return;
+        }
+        requiredGold = GiveRequired(data, OreType.Gold);
+        requiredBronze = GiveRequired(data, OreType.Copper);
+        requiredCopper = GiveRequired(data, OreType.Bronze);
+
+        Debug.Log(requiredGold);
+        Debug.Log(requiredBronze);
+        Debug.Log(requiredCopper);
     }
 
     // Update is called once per frame
@@ -81,9 +92,16 @@ public class Furnace : MonoBehaviour
         }
         
         Destroy(other.attachedRigidbody.gameObject);
-        //if (isComplete)
-        //{
+        if (isComplete)
+        {
             SpawnUnfinishedItem();
-        //}
+        }
+    }
+
+    private int GiveRequired(RecipeData data, OreType type)
+    {
+        return data.Ores_Required.TryGetValue(type, out int amount)?amount:0;
     }
 }
+
+

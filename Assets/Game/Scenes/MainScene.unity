@@ -8441,6 +8441,7 @@ MonoBehaviour:
   goldCount: 0
   copperCount: 0
   bronzeCount: 0
+  order: {fileID: 1615404479}
   unfinishedItemPrefab: {fileID: 5369191008280518114, guid: c5b36412a8e39f146868d8b0f16938aa, type: 3}
   spawnPoint: {fileID: 190694067}
 --- !u!65 &1637085356
